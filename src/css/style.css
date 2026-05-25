@@ -1,0 +1,206 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #222;
+    overflow-x: hidden;
+}
+
+.game-board {
+    width: 100%;
+    max-width: 900px;
+    height: 70vh;
+    max-height: 450px;
+    border-bottom: 15px solid rgba(35, 160, 35, 0.897);
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#87CEEB, #E0F6FF);
+}
+
+/* PIPE */
+.pipe {
+    position: absolute;
+    bottom: 0;
+    width: 80px;
+    animation: pipe-animation 1.5s linear infinite;
+}
+
+/* MARIO */
+.mario {
+    mix-blend-mode: multiply;
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 110px;
+}
+
+/* CLOUDS */
+.clouds {
+    width: 40%;
+    min-width: 250px;
+    position: absolute;
+    animation: clouds-animation 20s linear infinite;
+}
+
+/* GAME OVER */
+.fim {
+    position: absolute;
+    width: 80%;
+    max-width: 350px;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    display: none;
+    z-index: 1;
+}
+
+/* BOTÃO */
+.restart {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+    background: linear-gradient(#ec9d36d3, #e9e8d1e0);
+    position: absolute;
+    left: 50%;
+    top: 62%;
+    transform: translate(-50%, -50%);
+    display: none;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 10px 20px;
+    border: none;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+/* INSTRUÇÕES */
+.instructions {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 10px;
+    background: linear-gradient(#ec9d36d3, #e9e8d1e0);
+}
+
+/* FOOTER */
+footer {
+    color: #fff;
+    font-weight: bold;
+    font-size: 14px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 10px;
+    background: linear-gradient(#e9e8d1e0, #351b02);
+}
+
+/* PULO */
+.jump {
+    animation: jump 700ms ease-out;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes pipe-animation {
+    from {
+        right: -100px;
+    }
+    to {
+        right: 100%;
+    }
+}
+
+@keyframes jump {
+    0% {
+        bottom: -10px;
+    }
+
+    40% {
+        bottom: 150px;
+    }
+
+    50% {
+        bottom: 160px;
+    }
+
+    60% {
+        bottom: 150px;
+    }
+
+    100% {
+        bottom: -10px;
+    }
+}
+
+@keyframes clouds-animation {
+    from {
+        right: -400px;
+    }
+
+    to {
+        right: 100%;
+    }
+}
+
+/* ===== RESPONSIVIDADE ===== */
+
+@media (max-width: 768px) {
+
+    .game-board {
+        height: 60vh;
+    }
+
+    .mario {
+        width: 90px;
+    }
+
+    .pipe {
+        width: 60px;
+    }
+
+    .clouds {
+        width: 60%;
+    }
+
+    .instructions {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .game-board {
+        height: 55vh;
+        border-bottom: 10px solid rgba(35, 160, 35, 0.897);
+    }
+
+    .mario {
+        width: 75px;
+    }
+
+    .pipe {
+        width: 50px;
+    }
+
+    .restart {
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+
+    .instructions {
+        font-size: 13px;
+    }
+
+    footer {
+        font-size: 12px;
+    }
+}
